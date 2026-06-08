@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Portal | Ron Contractors (U) Ltd</title>
+    <link rel="stylesheet" href="ron.css">
+    <link rel="stylesheet" href="ron.js">
+</head>
+<body>
+
+    <header class="main-navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><i class="fa-solid fa-helmet-safety"></i> Ron Contractors</a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="projects.html" class="nav-link">Projects</a>
+                <a href="team.html" class="nav-link">Our Team</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="contact.html" class="nav-link active portal-btn"><i class="fa-solid fa-paper-plane"></i> Client Portal</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="inner-page-container">
+        <h1 class="page-title">Interactive Client Interface Panel</h1>
+        <p class="page-subtitle">Submit formal project scopes or file structured performance issues with our quality assurance branch.</p>
+
+        <div class="portal-flex-layout">
+            <div class="portal-card-box">
+                <div class="tab-button-group">
+                    <button id="btn-tab-order" class="tab-lnk active" onclick="toggleFormView('order')"><i class="fa-solid fa-cart-flatbed-suitcases"></i> Project Order</button>
+                    <button id="btn-tab-complaint" class="tab-lnk" onclick="toggleFormView('complaint')"><i class="fa-solid fa-triangle-exclamation"></i> Lodge Complaint</button>
+                </div>
+
+                <form id="portal-form-order" class="interactive-form active" onsubmit="submitPortalForm(event, 'Order')">
+                    <div class="field-item">
+                        <label>Full Name / Corporate Entity</label>
+                        <input type="text" id="order-name" required placeholder="e.g., Nexora Technologies Ltd">
+                    </div>
+                    <div class="field-item">
+                        <label>Business Email</label>
+                        <input type="email" id="order-email" required placeholder="name@company.com">
+                    </div>
+                    <div class="field-item">
+                        <label>Required Engineering Stream</label>
+                        <select id="order-stream">
+                            <option value="civil">Civil Engineering Works</option>
+                            <option value="supervision">Project Supervision & Management</option>
+                            <option value="architectural">Architectural Design & Planning</option>
+                            <option value="boq">Bills of Quantities (BOQs)</option>
+                            <option value="steel">Steel Fabrication Matrix</option>
+                            <option value="finishes">Electro-Mechanical Frameworks</option>
+                        </select>
+                    </div>
+                    <div class="field-item">
+                        <label>Project Parameters & Specifications</label>
+                        <textarea id="order-specs" rows="5" required placeholder="Describe requirements, timelines..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn btn-blue-bg">Transmit Official Order Request</button>
+                </form>
+
+                <form id="portal-form-complaint" class="interactive-form" onsubmit="submitPortalForm(event, 'Complaint')">
+                    <div class="field-item">
+                        <label>Contact Person Name</label>
+                        <input type="text" id="comp-name" required placeholder="Your full name">
+                    </div>
+                    <div class="field-item">
+                        <label>Direct Telephone Line</label>
+                        <input type="tel" id="comp-phone" required placeholder="e.g., +256 ...">
+                    </div>
+                    <div class="field-item">
+                        <label>Site Location Reference / Project ID</label>
+                        <input type="text" id="comp-site" placeholder="Specify project site reference location">
+                    </div>
+                    <div class="field-item">
+                        <label>Comprehensive Variance Details / Quality Issues</label>
+                        <textarea id="comp-details" rows="5" required placeholder="Provide clear descriptions regarding any operational variances..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn btn-red-bg">Log Ticket with Operations Registry</button>
+                </form>
+            </div>
+
+            <div class="portal-info-sidebar">
+                <h3>Corporate Headquarters</h3>
+                <div class="sidebar-contact">
+                    <p><i class="fa-solid fa-location-dot"></i> <strong>Address:</strong> Kisaasi, Central Kampala, Uganda</p>
+                    <p><i class="fa-solid fa-map-location-dot"></i> <strong>Postal Box:</strong> P.O Box 200574, Nakawa Central Kampala</p>
+                    <p><i class="fa-solid fa-envelope"></i> <strong>Email:</strong> <a href="mailto:roncontractorsultd@gmail.com">roncontractorsultd@gmail.com</a></p>
+                    <p><i class="fa-solid fa-phone"></i> <strong>Hotline 1:</strong> +256 700 589 701</p>
+                    <p><i class="fa-solid fa-phone"></i> <strong>Hotline 2:</strong> +256 750 914 117</p>
+                </div>
+                <div id="status-notification" class="notification-alert hidden"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 RON CONTRACTORS (U) LTD. All Rights Reserved.</p>
+        <p class="designer-credit">
+            Designed by <a href="https://nexoratech.com" target="_blank">Nexora Technologies</a>
+        </p>
+    </footer>
+
+    <script src="ron.js"></script>
+</body>
+</html>
